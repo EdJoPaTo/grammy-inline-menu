@@ -38,7 +38,7 @@
 		"node": ">=18"
 	},
 	"dependencies": {
-		"type-fest": "^4.0.0"
+		"type-fest": "^6.0.3"
 	},
 	"peerDependencies": {
 		"grammy": "^1.40.0"
