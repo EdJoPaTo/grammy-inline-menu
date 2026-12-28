@@ -26,7 +26,14 @@ export function getChoiceTextByKey(choices: Choices, key: string): string {
 	}
 
 	if (choicesIsMap(choices)) {
-		return choices.get(key) ?? key;
+		const text = choices.get(key);
+		if (text !== undefined) {
+			return text;
+		}
+
+		// Only match keys that could have come from String(number).
+		const number = Number(key);
+		return String(number) === key ? choices.get(number) ?? key : key;
 	}
 
 	const choice = choices[key];

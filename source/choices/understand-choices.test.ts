@@ -50,6 +50,18 @@ await test('getChoiceTextByKey from map', () => {
 	strictEqual(text, 'Aaa');
 });
 
+await test('map lookups prefer string keys and match only stringified numbers', () => {
+	const choices = new Map<string | number, string>([
+		[1, 'One'],
+		['1', 'String one'],
+		[-2.5, 'Negative'],
+	]);
+	strictEqual(getChoiceTextByKey(choices, '1'), 'String one');
+	strictEqual(getChoiceTextByKey(choices, '-2.5'), 'Negative');
+	strictEqual(getChoiceTextByKey(choices, '01'), '01');
+	strictEqual(getChoiceTextByKey(choices, '42'), '42');
+});
+
 await test('getChoiceTextByKey from record but undefined', () => {
 	const choices = {A: 'Aaa', B: 'Bbb'};
 	const text = getChoiceTextByKey(choices, 'C');

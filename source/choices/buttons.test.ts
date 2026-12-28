@@ -21,6 +21,20 @@ await test('choice buttons single choice one button', async () => {
 	]);
 });
 
+await test('numeric map keys keep their labels and string callback paths', async () => {
+	const choices = new Map([
+		[0, 'Zero'],
+		[2, 'Two'],
+	]);
+	const buttons = generateChoicesButtons('pre', false, {choices});
+	deepStrictEqual(await buttons(undefined, '/'), [
+		[
+			{text: 'Zero', relativePath: 'pre:0'},
+			{text: 'Two', relativePath: 'pre:2'},
+		],
+	]);
+});
+
 await test('choice buttons single choice into submenu', async () => {
 	const func = generateChoicesButtons('pre', true, {choices: ['a']});
 	const buttons = await func(undefined, '/');
